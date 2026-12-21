@@ -4,7 +4,7 @@
 lips, fully offline, and hands its best guesses to your coding agent, which picks the right one
 using what it knows about your project.
 
-![Chaplin](./thumbnail.png)
+![How Chaplin works: you mouth a sentence, an on-device lip-reading model produces its top guesses, and your agent picks the one that fits](./docs/how-it-works.svg)
 
 - 🔒 **Private**: video never leaves your machine. No API keys needed.
 - 🎯 **Personal**: calibrate the model to *your* face in ~20 minutes.

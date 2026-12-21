@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>How Chaplin works: camera, on-device lip reading, top guesses, agent picks using context</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="300" rx="16" fill="#f6f8fa"/>
+
+  <!-- 1. Camera -->
+  <rect x="24" y="70" width="190" height="150" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="119" y="104" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">1 · You mouth it</text>
+  <rect x="79" y="122" width="80" height="54" rx="8" fill="none" stroke="#57606a" stroke-width="2"/>
+  <circle cx="119" cy="149" r="15" fill="none" stroke="#57606a" stroke-width="2"/>
+  <circle cx="119" cy="149" r="5" fill="#57606a"/>
+  <text x="119" y="202" text-anchor="middle" font-size="13" fill="#57606a">laptop camera, silently</text>
+
+  <line x1="218" y1="145" x2="256" y2="145" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 2. Model -->
+  <rect x="260" y="70" width="210" height="150" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="365" y="104" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">2 · Lip-reading model</text>
+  <text x="365" y="134" text-anchor="middle" font-size="13" fill="#57606a">runs on your machine</text>
+  <text x="365" y="156" text-anchor="middle" font-size="13" fill="#57606a">calibrated to your face</text>
+  <rect x="305" y="176" width="120" height="26" rx="13" fill="#dafbe1"/>
+  <text x="365" y="194" text-anchor="middle" font-size="12" font-weight="600" fill="#1a7f37">offline · private</text>
+
+  <line x1="474" y1="145" x2="512" y2="145" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 3. Candidates -->
+  <rect x="516" y="50" width="200" height="190" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="616" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">3 · Top guesses</text>
+  <text x="534" y="114" font-size="12.5" fill="#1f2328">0.49  run the tests</text>
+  <text x="534" y="138" font-size="12.5" fill="#57606a">0.21  fun the guests</text>
+  <text x="534" y="162" font-size="12.5" fill="#57606a">0.15  run the test</text>
+  <text x="534" y="186" font-size="12.5" fill="#57606a">0.09  one the desk</text>
+  <text x="616" y="220" text-anchor="middle" font-size="11.5" fill="#8b949e">example output</text>
+
+  <line x1="720" y1="145" x2="758" y2="145" stroke="#8b949e" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4. Agent -->
+  <rect x="762" y="70" width="174" height="150" rx="12" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="849" y="104" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">4 · Your agent</text>
+  <text x="849" y="134" text-anchor="middle" font-size="13" fill="#57606a">picks the one that</text>
+  <text x="849" y="154" text-anchor="middle" font-size="13" fill="#57606a">fits your project</text>
+  <text x="849" y="196" text-anchor="middle" font-size="12" fill="#0969da">via MCP</text>
+
+  <text x="480" y="282" text-anchor="middle" font-size="12.5" fill="#8b949e">The model does the reading. The agent only does the last step: choosing by context.</text>
+</svg>
