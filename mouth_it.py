@@ -7,12 +7,12 @@ from pynput import keyboard
 import asyncio
 
 
-class ChaplinOutput(BaseModel):
+class CorrectionOutput(BaseModel):
     list_of_changes: str
     corrected_text: str
 
 
-class Chaplin:
+class MouthIt:
     def __init__(self, corrector="none", mode="both", mic="auto"):
         self.vsr_model = None
 
@@ -208,11 +208,11 @@ class Chaplin:
                     'content': f"Transcription:\n\n{output}"
                 }
             ],
-            format=ChaplinOutput.model_json_schema()
+            format=CorrectionOutput.model_json_schema()
         )
 
         # get only the corrected text
-        chat_output = ChaplinOutput.model_validate_json(
+        chat_output = CorrectionOutput.model_validate_json(
             response['message']['content'])
 
         # if last character isn't a sentence ending (happens sometimes), add a period
@@ -237,7 +237,7 @@ class Chaplin:
 
         return chat_output.corrected_text
 
-    LAST_READING = os.path.expanduser("~/Library/Caches/chaplin/last_reading.json")
+    LAST_READING = os.path.expanduser("~/Library/Caches/mouth-it/last_reading.json")
 
     def _save_last_reading(self, candidates):
         # latest guesses, for agents via the MCP server's last_lip_reading tool (local file only)
@@ -373,7 +373,7 @@ class Chaplin:
             if self.recording:
                 cv2.circle(display, (display.shape[1] - 20, 20), 10, 0, -1)
             self._draw_overlay(display)
-            cv2.imshow('Chaplin', display)
+            cv2.imshow('mouth-it', display)
 
             # ensures that videos are handled in the order they were recorded
             for fut in futures:

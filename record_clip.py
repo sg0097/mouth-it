@@ -25,7 +25,7 @@ def record(out_path, max_seconds=8.0):
         return {"error": "Camera unavailable. Allow camera access for the app running your agent "
                          "(System Settings > Privacy & Security > Camera)."}
     frames, stamps, recording, last_key = [], [], False, 0.0
-    title = "Chaplin - lip input"
+    title = "mouth-it - lip input"
     try:
         while True:
             ok, frame = cap.read()

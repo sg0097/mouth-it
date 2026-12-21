@@ -138,7 +138,7 @@ def main():
         display = cv2.flip(gray, 1)
         if i < len(todo):
             draw(display, todo[i], len(rows), total, recording, note if now < note_until else "")
-        cv2.imshow("Chaplin calibration", display)
+        cv2.imshow("mouth-it calibration", display)
 
     cap.release()
     cv2.destroyAllWindows()

@@ -118,7 +118,7 @@ class MicRecorder:
         self.stream.close()
 
 
-DEBUG_WAV = os.path.expanduser("~/Library/Caches/chaplin/last_clip.wav")
+DEBUG_WAV = os.path.expanduser("~/Library/Caches/mouth-it/last_clip.wav")
 
 
 def save_debug_wav(audio):

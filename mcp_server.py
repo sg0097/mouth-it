@@ -1,14 +1,14 @@
-"""Chaplin MCP server: lets a terminal agent (Claude Code, etc.) read the user's lips.
+"""mouth-it MCP server: lets a terminal agent (Claude Code, etc.) read the user's lips.
 
 The lip-reading model runs locally. It returns its top guesses with relative confidence;
 the agent picks the one that fits the conversation and project context, or asks the user.
 
 Tools:
   read_lips(max_seconds)   open a camera window, record one silent utterance, return guesses
-  last_lip_reading()       guesses for the most recent clip recorded in the Chaplin app
+  last_lip_reading()       guesses for the most recent clip recorded in the mouth-it app
 
 Register with Claude Code, for example:
-  claude mcp add chaplin -- uv run --directory /path/to/chaplin \
+  claude mcp add mouth-it -- uv run --directory /path/to/mouth-it \
       --with-requirements requirements.txt --python 3.12 mcp_server.py
 """
 import contextlib
@@ -25,7 +25,7 @@ sys.path.insert(0, HERE)
 
 from mcp.server.mcpserver import MCPServer  # noqa: E402
 
-LAST_READING = os.path.expanduser("~/Library/Caches/chaplin/last_reading.json")
+LAST_READING = os.path.expanduser("~/Library/Caches/mouth-it/last_reading.json")
 GUIDANCE = (
     "These are lip-reading guesses, best first, from a model that reads mouth movements only. "
     "Many words look alike on the lips (p/b/m, f/v, t/d/n), so the right sentence may be a "
@@ -34,7 +34,7 @@ GUIDANCE = (
     "ask the user to repeat or type it. Do not act on a low-confidence reading without confirming."
 )
 
-mcp = MCPServer("chaplin", instructions=GUIDANCE)
+mcp = MCPServer("mouth-it", instructions=GUIDANCE)
 _pipeline = None
 
 
@@ -68,7 +68,7 @@ def read_lips(max_seconds: float = 8.0) -> str:
     Takes roughly 10-20 seconds after recording to decode on a laptop CPU."""
     max_seconds = max(1.0, min(float(max_seconds), 15.0))
     _load()  # load before opening the camera so the user isn't kept waiting after speaking
-    fd, clip = tempfile.mkstemp(prefix="chaplin_", suffix=".mp4")
+    fd, clip = tempfile.mkstemp(prefix="mouth_it_", suffix=".mp4")
     os.close(fd)
     try:
         proc = subprocess.run([sys.executable, os.path.join(HERE, "record_clip.py"), clip, str(max_seconds)],
@@ -93,10 +93,10 @@ def read_lips(max_seconds: float = 8.0) -> str:
 
 @mcp.tool()
 def last_lip_reading() -> str:
-    """Return the lip-reading guesses for the most recent clip the user recorded in the Chaplin
+    """Return the lip-reading guesses for the most recent clip the user recorded in the mouth-it
     app (the always-on camera window), with how long ago it was recorded."""
     if not os.path.exists(LAST_READING):
-        return json.dumps({"error": "No reading yet. Record a clip in the Chaplin app first, or use read_lips."})
+        return json.dumps({"error": "No reading yet. Record a clip in the mouth-it app first, or use read_lips."})
     with open(LAST_READING) as f:
         data = json.load(f)
     data["seconds_ago"] = round(time.time() - data.get("time", 0))

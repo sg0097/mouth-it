@@ -1,10 +1,10 @@
-# Chaplin
+# mouth-it
 
-**Silent input for your terminal agent.** Mouth a sentence at your laptop camera; Chaplin reads your
-lips, fully offline, and hands its best guesses to your coding agent, which picks the right one
+**Silent input for your terminal agent.** Say a sentence silently to your laptop camera; mouth-it reads
+your lips, fully offline, and hands its best guesses to your coding agent, which picks the right one
 using what it knows about your project.
 
-![How Chaplin works: you mouth a sentence, an on-device lip-reading model produces its top guesses, and your agent picks the one that fits](./docs/how-it-works.svg)
+![How mouth-it works: you silently say a sentence, an on-device lip-reading model produces its top guesses, and your agent picks the one that fits](./docs/how-it-works.svg)
 
 - 🔒 **Private**: video never leaves your machine. No API keys needed.
 - 🎯 **Personal**: calibrate the model to *your* face in ~20 minutes.
@@ -12,7 +12,7 @@ using what it knows about your project.
 
 ## Why it works
 
-Lip reading is hard: "pat", "bat" and "mat" look identical on the lips. So Chaplin splits the job:
+Lip reading is hard: "pat", "bat" and "mat" look identical on the lips. So mouth-it splits the job:
 the **lip-reading model** produces its top guesses, and your **agent** chooses between them using
 context such as file names, the task at hand, and names in your code.
 
@@ -21,7 +21,7 @@ context such as file names, the task at hand, and names in your code.
 Requires macOS on Apple Silicon, [`uv`](https://github.com/astral-sh/uv), and a webcam.
 
 ```sh
-git clone https://github.com/sg0097/chaplin && cd chaplin
+git clone https://github.com/sg0097/mouth-it && cd mouth-it
 ./setup.sh                      # downloads the models (~1.2 GB)
 ```
 
@@ -30,19 +30,19 @@ Allow **Camera** access for your terminal app (System Settings → Privacy & Sec
 **Connect it to Claude Code** (or any MCP client):
 
 ```sh
-claude mcp add chaplin -- uv run --directory "$(pwd)" --with-requirements requirements.txt --python 3.12 mcp_server.py
+claude mcp add mouth-it -- uv run --directory "$(pwd)" --with-requirements requirements.txt --python 3.12 mcp_server.py
 ```
 
 Then ask your agent: *"read my lips for my next request."* A camera window opens. Press **Space**,
-mouth one sentence, then press **Space** again.
+say one sentence silently, then press **Space** again.
 
 ## Calibrate to your face (recommended)
 
-The base model learned from TED speakers talking aloud, not from you mouthing at a laptop.
+The base model learned from TED speakers talking aloud, not from you speaking silently to a laptop.
 Calibration closes that gap, entirely on your machine:
 
 ```sh
-uv run --with-requirements requirements.txt --python 3.12 calibrate.py     # mouth ~117 short sentences
+uv run --with-requirements requirements.txt --python 3.12 calibrate.py     # record ~117 short sentences
 uv run --with-requirements requirements.txt --python 3.12 personalize.py   # fine-tune and measure
 ```
 
@@ -56,7 +56,7 @@ More clips help.
 uv run --with-requirements requirements.txt --python 3.12 main.py config_filename=./configs/personal.ini detector=mediapipe
 ```
 
-Press **Space** in the camera window, mouth a sentence (3–6 s), press **Space**, then click where the
+Press **Space** in the camera window, silently say a sentence (3–6 s), press **Space**, then click where the
 text should go. Use `configs/LRS3_V_WER19.1.ini` if you haven't calibrated yet.
 
 ## Roadmap
@@ -74,7 +74,7 @@ video, personal models or API keys (the `.gitignore` already covers them).
 
 ## Author
 
-Built by [@sg0097](https://github.com/sg0097). If Chaplin is useful to you, a ⭐ helps others find it.
+Built by [@sg0097](https://github.com/sg0097). If mouth-it is useful to you, a ⭐ helps others find it.
 
 ## Licence
 
